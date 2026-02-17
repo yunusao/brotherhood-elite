@@ -22,7 +22,7 @@ export default function RegistrationPage() {
   const programs: Program[] = useMemo(
     () => [
       {
-        key: "tryouts",
+        key: "tryouts" as const,
         badge: "Tryouts • Registration",
         title: "2026 Summer Rep/AAU Tryouts Registration",
         subtitle: "Register to be considered for upcoming Brotherhood Elite tryouts.",
@@ -30,9 +30,9 @@ export default function RegistrationPage() {
         promoVideo: VIDEOS.tryoutPromo2026,
       },
       {
-        key: "academy",
-        badge: "BE Academy • Registration",
-        title: "BE Academy Registration",
+        key: "academy" as const,
+        badge: "B.E Academy • Registration",
+        title: "B.E Academy Registration",
         subtitle:
           "For players with previous experience (at least house league or Single-A level) ready to develop their skills, basketball IQ, and team play.",
         jotformByCity: {
