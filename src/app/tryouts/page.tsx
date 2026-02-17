@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CheckCircle2, MapPin } from "lucide-react";
+// add these imports at the top (you already have useRef/useState)
+import { Volume2, VolumeX } from "lucide-react";
 import { VIDEOS } from "@/lib/videos";
 import Link from "next/link";
 
@@ -40,7 +42,7 @@ export default function RegistrationPage() {
           Scarborough: undefined,
           Ottawa: undefined,
         },
-        // promoVideo: VIDEOS.tryoutPromo2026, // optional if you want a video here too
+        promoVideo: VIDEOS.beAcademyPromo2026, // optional if you want a video here too
       },
     ],
     []
@@ -54,6 +56,25 @@ export default function RegistrationPage() {
 
   const cityRef = useRef<HTMLDivElement | null>(null);
   const formRef = useRef<HTMLDivElement | null>(null);
+
+  // 🔊 Promo video mute control
+  const promoVideoRef = useRef<HTMLVideoElement | null>(null);
+  const [promoMuted, setPromoMuted] = useState(true);
+  
+  const togglePromoMute = async () => {
+    const v = promoVideoRef.current;
+    if (!v) return;
+
+    const next = !promoMuted;
+    v.muted = next;
+    setPromoMuted(next);
+
+    if (!next) {
+      try {
+        await v.play();
+      } catch {}
+    }
+  };
 
   const isAcademy = selected.key === "academy";
   const activeFormUrl = isAcademy
@@ -265,24 +286,37 @@ export default function RegistrationPage() {
           </div>
         </div>
 
-        {/* Promo Video (optional if you want it for academy too) */}
+        {/* Promo Video with Unmute */}
         <div className="flex justify-center lg:justify-start">
           <div className="relative w-full max-w-sm overflow-hidden rounded-2xl border border-[#2A2A2A] bg-black aspect-[9/16]">
             {selected.promoVideo ? (
-              <video
-                key={selected.promoVideo}
-                src={selected.promoVideo}
-                autoPlay
-                muted
-                loop
-                playsInline
-                className="h-full w-full object-cover"
-              />
+              <>
+                <video
+                  ref={promoVideoRef}
+                  key={selected.promoVideo}
+                  src={selected.promoVideo}
+                  autoPlay
+                  muted={promoMuted}
+                  loop
+                  playsInline
+                  className="h-full w-full object-cover"
+                />
+
+                <button
+                  type="button"
+                  onClick={togglePromoMute}
+                  className="absolute bottom-3 right-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/60 px-3 py-2 text-xs font-semibold text-white backdrop-blur hover:bg-black/75"
+                >
+                  {promoMuted ? <VolumeX size={16} /> : <Volume2 size={16} />}
+                  {promoMuted ? "Unmute" : "Mute"}
+                </button>
+              </>
             ) : (
               <div className="flex h-full w-full items-center justify-center p-6 text-center">
                 <div>
-                  <div className="text-white font-extrabold">BE Academy</div>
-                  <div className="mt-2 text-sm text-[#BDBDBD]">Promo video coming soon.</div>
+                  <div className="text-white font-extrabold">
+                    Promo video coming soon.
+                  </div>
                 </div>
               </div>
             )}

@@ -14,4 +14,5 @@ export const VIDEOS = {
   reel2: `${BASE}/Reel%202%20(BHE).mp4`,
   shaqMix: `${BASE}/Shaq%20Mix.mp4`,
   tryoutPromo2026: `${BASE}/Tryout%20Promo%20Summer%202026.mp4`,
+  beAcademyPromo2026: `${BASE}/BE%20ACADEMY%20VIDEO%204.mov`,
 } as const;
