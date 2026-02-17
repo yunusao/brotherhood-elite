@@ -120,7 +120,7 @@ export default function RegistrationPage() {
         </h1>
 
         <p className="mt-3 text-[#BDBDBD]">
-          Select the program below. For BE Academy, you’ll pick your city before the form loads.
+          Select a program below.
         </p>
       </div>
 
