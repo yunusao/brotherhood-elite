@@ -54,7 +54,7 @@ const coaches: Coach[] = [
     "With over six years of coaching experience, Coach Darwiche has worked extensively in youth basketball and has mentored prospects who have gone on to play Division I basketball and U Sports (CIS). Well known in the Ottawa basketball community, he is recognized for teaching the game the right way — emphasizing high basketball IQ, strong fundamentals, and disciplined decision-making.",
     "Having worked with youth for over a decade, Coach Darwiche excels at connecting with players, nurturing talent, and helping athletes grow both on and off the court.",
   ],
-  image: "/logo.jpg",
+  image: "/ahmad.jpeg",
 },
 ];
 
