@@ -54,7 +54,7 @@ export function Navbar() {
           />
           <div className="leading-tight">
             <div className="font-extrabold tracking-wide">BROTHERHOOD ELITE</div>
-            <div className="text-xs text-[#BDBDBD]">Scarborough • Mississauga • Ottawa</div>
+            <div className="text-xs text-[#BDBDBD]">GTA West • GTA East • Ottawa</div>
           </div>
         </Link>
 

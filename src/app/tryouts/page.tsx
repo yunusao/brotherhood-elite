@@ -323,6 +323,55 @@ export default function RegistrationPage() {
           </div>
         </div>
       </div>
+       {/* WhatsApp Groups */}
+      <section className="mt-12">
+        <div className="rounded-2xl border border-[#2A2A2A] bg-[#121212] p-5 md:p-6">
+          <div className="max-w-2xl">
+            <div className="text-xs text-[#BDBDBD]">Community • Updates</div>
+            <h3 className="mt-2 text-2xl font-extrabold">
+              Join Our <span className="text-[#47A614]">WhatsApp Groups</span>
+            </h3>
+            <p className="mt-2 text-sm text-[#BDBDBD]">
+              Stay updated on tryouts, academy registration, schedules, and announcements
+              for your region.
+            </p>
+          </div>
+
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            {[
+              {
+                title: "GTA West",
+                desc: "For Mississauga, Brampton, Oakville, and nearby areas.",
+                href: "https://chat.whatsapp.com/CruWdr0gtXPEanSWDf2pyH?mode=gi_t",
+              },
+              {
+                title: "GTA East",
+                desc: "For Scarborough, Markham, Pickering, Oshawa, and nearby areas.",
+                href: "https://chat.whatsapp.com/CjV55mO20gi5vvI0wYeWVy?mode=hq2tswi",
+              },
+              {
+                title: "Ottawa",
+                desc: "For Kanata, Barrhaven, Orleans, Gatineau, and nearby areas.",
+                href: "https://chat.whatsapp.com/K5nLosHSGHTEQopZemhkSu?mode=hq2tswi",
+              },
+            ].map((group) => (
+              <a
+                key={group.title}
+                href={group.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group rounded-2xl border border-[#2A2A2A] bg-[#0B0B0B] p-5 transition hover:border-[#47A614]/60 hover:-translate-y-1"
+              >
+                <div className="text-lg font-extrabold text-white">{group.title}</div>
+                <div className="mt-2 text-sm text-[#BDBDBD]">{group.desc}</div>
+                <div className="mt-4 inline-flex items-center text-sm font-semibold text-[#47A614] transition group-hover:text-[#63C51F]">
+                  Join WhatsApp Group →
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

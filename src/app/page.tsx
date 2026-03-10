@@ -158,7 +158,7 @@ export default function HomePage() {
               transition={{ duration: 0.6, ease: "easeOut" }}
             >
               <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/40 px-4 py-2 text-xs text-[#BDBDBD] backdrop-blur">
-                Competitive Program • Scarborough • Mississauga • Ottawa
+                Competitive Program • GTA West • GTA East • Ottawa
               </div>
 
               <h1 className="mt-4 text-5xl md:text-6xl font-extrabold tracking-tight">
@@ -235,10 +235,10 @@ export default function HomePage() {
             transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
           >
             <span className="mr-10">
-              Scarborough • Mississauga • Ottawa • Competitive Teams • Elite Training • Camps • Brotherhood • Accountability • Development •
+              GTA West • GTA East • Ottawa • Competitive Teams • Elite Training • Camps • Brotherhood • Accountability • Development •
             </span>
             <span className="mr-10">
-              Scarborough • Mississauga • Ottawa • Competitive Teams • Elite Training • Camps • Brotherhood • Accountability • Development •
+              GTA West • GTA East • Ottawa • Competitive Teams • Elite Training • Camps • Brotherhood • Accountability • Development •
             </span>
           </motion.div>
         </div>
@@ -293,7 +293,62 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      {/* ================= WHATSAPP GROUPS SECTION ================= */}
+      <section className="py-12">
+        <div className="container-page">
+          <div className="mb-6 text-center">
+            <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight">
+              Join Our WhatsApp Groups
+            </h2>
+            <p className="mt-2 text-[#BDBDBD] max-w-2xl mx-auto">
+              Stay updated on tryouts, training, programs, and announcements in your area.
+            </p>
+          </div>
 
+          <div className="grid gap-4 md:grid-cols-3">
+            {[
+              {
+                title: "GTA West",
+                desc: "For Mississauga, Brampton, Oakville, and nearby areas.",
+                href: "https://chat.whatsapp.com/CruWdr0gtXPEanSWDf2pyH?mode=gi_t",
+              },
+              {
+                title: "GTA East",
+                desc: "For Scarborough, Markham, Pickering, Oshawa, and nearby areas.",
+                href: "https://chat.whatsapp.com/CjV55mO20gi5vvI0wYeWVy?mode=hq2tswi",
+              },
+              {
+                title: "Ottawa",
+                desc: "For Kanata, Barrhaven, Orleans, Gatineau, and nearby areas.",
+                href: "https://chat.whatsapp.com/K5nLosHSGHTEQopZemhkSu?mode=hq2tswi",
+              },
+            ].map((group, i) => (
+              <motion.div
+                key={group.title}
+                className="rounded-2xl border border-[#2A2A2A] bg-[#121212] p-6"
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.55, delay: i * 0.06, ease: "easeOut" }}
+                whileHover={{ y: -6 }}
+              >
+                <div className="text-lg font-extrabold">{group.title}</div>
+                <p className="mt-2 text-[#BDBDBD]">{group.desc}</p>
+                <div className="mt-5">
+                  <a
+                    href={group.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center rounded-xl bg-[#47A614] px-5 py-3 font-semibold text-black transition hover:bg-[#63C51F]"
+                  >
+                    Join WhatsApp Group
+                  </a>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
       {/* ================= CTA SECTION ================= */}
       <section className="py-14">
         <div className="container-page">
