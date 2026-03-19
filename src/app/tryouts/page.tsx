@@ -7,7 +7,7 @@ import { Volume2, VolumeX } from "lucide-react";
 import { VIDEOS } from "@/lib/videos";
 import Link from "next/link";
 
-type City = "Mississauga" | "Scarborough" | "Ottawa";
+type City = "GTA West" | "GTA East" | "Ottawa";
 
 type Program = {
   key: "tryouts" | "academy";
@@ -38,8 +38,8 @@ export default function RegistrationPage() {
         subtitle:
           "For players with previous experience (at least house league or Single-A level) ready to develop their skills, basketball IQ, and team play.",
         jotformByCity: {
-          Mississauga: "https://form.jotform.com/260425984562262",
-          Scarborough: undefined,
+          "GTA West": "https://form.jotform.com/260425984562262",
+          "GTA East": undefined,
           Ottawa: undefined,
         },
         promoVideo: VIDEOS.beAcademyPromo2026, // optional if you want a video here too
@@ -212,7 +212,7 @@ export default function RegistrationPage() {
           </p>
 
           <div className="mt-4 grid gap-3 sm:grid-cols-3">
-            {(["Mississauga", "Scarborough", "Ottawa"] as City[]).map((c) => {
+            {(["GTA West", "GTA East", "Ottawa"] as City[]).map((c) => {
               const active = city === c;
               return (
                 <button
