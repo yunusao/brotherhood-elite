@@ -26,9 +26,9 @@ export default function RegistrationPage() {
       {
         key: "tryouts" as const,
         badge: "Tryouts • Registration",
-        title: "2026 Summer Rep/AAU Tryouts Registration",
+        title: "2026-27 Season Tryouts Registration",
         subtitle: "Register to be considered for upcoming Brotherhood Elite tryouts.",
-        jotformUrl: "https://form.jotform.com/260146768104254",
+        jotformUrl: "https://form.jotform.com/261628875022258",
         promoVideo: VIDEOS.tryoutPromo2026,
       },
       {
