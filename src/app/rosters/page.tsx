@@ -1,4 +1,18 @@
-// "use client";
+"use client";
+
+export default function RostersPage() {
+  return (
+    <div className="container-page py-24 text-center">
+      <h1 className="text-4xl font-extrabold tracking-tight">
+        Rosters
+      </h1>
+
+      <p className="mt-4 text-lg text-[#BDBDBD]">
+        Coming soon...
+      </p>
+    </div>
+  );
+}
 
 // import { useState, useEffect } from "react";
 // import Image from "next/image";
