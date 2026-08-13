@@ -29,7 +29,7 @@ export default function RegistrationPage() {
         title: "2026-27 Season Tryouts Registration",
         subtitle: "Register to be considered for upcoming Brotherhood Elite tryouts.",
         jotformUrl: "https://form.jotform.com/261628875022258",
-        promoVideo: VIDEOS.tryoutPromo2026,
+        promoVideo: VIDEOS.tryoutPromo2027,
       },
       {
         key: "academy" as const,

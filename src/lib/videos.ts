@@ -15,4 +15,5 @@ export const VIDEOS = {
   shaqMix: `${BASE}/Shaq%20Mix.mp4`,
   tryoutPromo2026: `${BASE}/Tryout%20Promo%20Summer%202026.mp4`,
   beAcademyPromo2026: `${BASE}/BE%20ACADEMY%20VIDEO%204.mov`,
+  tryoutPromo2027: `https://pub-9b2059b4fd154ceb971433730f474608.r2.dev/Fall_Winter%20Main.mp4`
 } as const;
