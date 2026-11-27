@@ -10,7 +10,7 @@ import Link from "next/link";
 type City = "GTA West" | "GTA East" | "Ottawa";
 
 type Program = {
-  key: "tryouts" | "academy";
+  key: "camp" | "tryouts" | "academy";
   badge: string;
   title: string;
   subtitle: string;
@@ -23,6 +23,20 @@ type Program = {
 export default function RegistrationPage() {
   const programs: Program[] = useMemo(
     () => [
+      {
+        key: "camp" as const,
+        badge: "B.E Camp • Registration",
+        title: "2026 B.E Winter Break Basketball Camp Registration",
+        subtitle:
+          "A winter break camp built around skill building, player development, and real game situations, with plenty of competition and fun along the way.",
+        jotformByCity: {
+          "GTA West": undefined,
+          "GTA East": undefined,
+          Ottawa: "https://form.jotform.com/263298733430259",
+        },
+        promoVideo: undefined, // optional if you want a video here too
+      },
+
       {
         key: "tryouts" as const,
         badge: "Tryouts • Registration",
@@ -44,6 +58,7 @@ export default function RegistrationPage() {
         },
         promoVideo: VIDEOS.beAcademyPromo2026, // optional if you want a video here too
       },
+      
     ],
     []
   );
@@ -76,12 +91,13 @@ export default function RegistrationPage() {
     }
   };
 
-  const isAcademy = selected.key === "academy";
-  const activeFormUrl = isAcademy
-    ? city
-      ? selected.jotformByCity?.[city]
-      : undefined
-    : selected.jotformUrl;
+  const needsCity = !!selected.jotformByCity;
+  const activeFormUrl = needsCity
+  ? city
+    ? selected.jotformByCity?.[city]
+    : undefined
+  : selected.jotformUrl;
+
 
   const scrollTo = (ref: React.RefObject<HTMLDivElement | null>) => {
     if (typeof window === "undefined") return;
@@ -103,8 +119,8 @@ export default function RegistrationPage() {
     if (typeof window === "undefined") return;
     if (window.innerWidth >= 1024) return;
 
-    if (selected.key === "academy") scrollTo(cityRef);
-    if (selected.key === "tryouts") scrollTo(formRef);
+    if (needsCity) scrollTo(cityRef);
+    else scrollTo(formRef);
   }, [selected.key, hasInteracted]);
 
   return (
@@ -198,7 +214,7 @@ export default function RegistrationPage() {
       </div>
 
       {/* City picker (Academy only) */}
-      {isAcademy && (
+      {needsCity && (
         <div
           ref={cityRef}
           className="mb-6 rounded-2xl border border-[#2A2A2A] bg-[#121212] p-4 md:p-6 scroll-mt-24"
@@ -214,23 +230,30 @@ export default function RegistrationPage() {
           <div className="mt-4 grid gap-3 sm:grid-cols-3">
             {(["GTA West", "GTA East", "Ottawa"] as City[]).map((c) => {
               const active = city === c;
+              const available = !!selected.jotformByCity?.[c];
+
               return (
                 <button
                   key={c}
+                  type="button"
+                  disabled={!available}
                   onClick={() => {
+                    if (!available) return;
                     setCity(c);
                     scrollTo(formRef);
                   }}
                   className={[
                     "rounded-2xl border p-4 text-left transition",
-                    active
+                    !available
+                      ? "cursor-not-allowed border-[#2A2A2A] bg-[#0B0B0B] opacity-40"
+                      : active
                       ? "border-[#47A614]/70 bg-black/30 shadow-[0_0_0_1px_rgba(71,166,20,0.25)]"
                       : "border-[#2A2A2A] bg-[#0B0B0B] hover:border-white/20",
                   ].join(" ")}
                 >
                   <div className="text-sm font-extrabold text-white">{c}</div>
                   <div className="mt-1 text-xs text-[#BDBDBD]">
-                    Tap to load the {c} form
+                    {available ? `Tap to load the ${c} form` : "Coming soon"}
                   </div>
                 </button>
               );
@@ -250,13 +273,12 @@ export default function RegistrationPage() {
             {!activeFormUrl ? (
               <div className="flex min-h-[420px] flex-col items-start justify-center gap-3 p-6 text-left">
                 <div className="text-lg font-extrabold text-white">
-                  {isAcademy && city ? "Coming Soon" : "Almost there"}
+                  {needsCity && city ? "Coming Soon" : "Almost there"}
                 </div>
 
                 <div className="text-sm text-[#BDBDBD] max-w-md">
-                  {isAcademy && !city && <>Please select a city above to continue.</>}
-
-                  {isAcademy && city && (
+                  {needsCity && !city && <>Please select a city above to continue.</>}
+                  {needsCity && city && (
                     <>
                       Registration for{" "}
                       <span className="text-white font-semibold">{city}</span>{" "}
@@ -264,10 +286,10 @@ export default function RegistrationPage() {
                     </>
                   )}
 
-                  {!isAcademy && <>Select a program to load the registration form.</>}
+                  {!needsCity && <>Select a program to load the registration form.</>}
                 </div>
 
-                {isAcademy && city && (
+                {needsCity && city && (
                   <div className="mt-2 text-xs text-[#BDBDBD] italic">
                     We’re finalizing schedules and availability for this location.
                   </div>
