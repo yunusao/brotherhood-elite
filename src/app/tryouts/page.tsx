@@ -29,11 +29,12 @@ export default function RegistrationPage() {
         title: "2026 B.E Winter Break Basketball Camp Registration",
         subtitle:
           "A winter break camp built around skill building, player development, and real game situations, with plenty of competition and fun along the way.",
-        jotformByCity: {
-          "GTA West": undefined,
-          "GTA East": undefined,
-          Ottawa: "https://form.jotform.com/263298733430259",
-        },
+        jotformUrl: "https://form.jotform.com/263298733430259",  
+        // jotformByCity: {
+        //   "GTA West": undefined,
+        //   "GTA East": undefined,
+        //   Ottawa: "https://form.jotform.com/263298733430259",
+        // },
         promoVideo: undefined, // optional if you want a video here too
       },
 
